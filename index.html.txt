@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tienes un regalo</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      background: linear-gradient(135deg, #1e1b4b, #4c1d95);
+      color: #fff;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      text-align: center;
+    }
+    .card {
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 20px;
+      padding: 36px 28px;
+      max-width: 400px;
+      width: 100%;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.35);
+    }
+    button {
+      background: #f43f5e;
+      color: white;
+      border: none;
+      padding: 14px 28px;
+      font-size: 1.05rem;
+      font-weight: 600;
+      border-radius: 50px;
+      cursor: pointer;
+      margin-top: 20px;
+      transition: transform 0.2s, background 0.2s;
+    }
+    button:hover { background: #e11d48; transform: scale(1.04); }
+    #contenido { display: none; animation: aparecer 0.8s ease forwards; }
+    @keyframes aparecer {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    h1 { font-size: 1.6rem; margin-bottom: 10px; }
+    p { line-height: 1.5; color: #e2e8f0; }
+    audio { width: 100%; margin-top: 20px; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div id="portada">
+      <h1>🎁 Tienes una sorpresa</h1>
+      <p>Sube un poco el volumen y toca el botón.</p>
+      <button id="btnAbrir">Abrir regalo</button>
+    </div>
+
+    <div id="contenido">
+      <h1>¡Feliz sorpresa!</h1>
+      <p>Aquí va tu mensaje especial. Puedes cambiar este texto por lo que quieras decirle.</p>
+      <audio id="musica" src="cancion.mp3" controls loop></audio>
+    </div>
+  </div>
+
+  <script>
+    const btn = document.getElementById('btnAbrir');
+    const portada = document.getElementById('portada');
+    const contenido = document.getElementById('contenido');
+    const musica = document.getElementById('musica');
+
+    btn.addEventListener('click', () => {
+      portada.style.display = 'none';
+      contenido.style.display = 'block';
+      musica.play().catch(err => console.log('Error al reproducir:', err));
+    });
+  </script>
+</body>
+</html>
